@@ -125,7 +125,17 @@ export default function PrivacyPage() {
                     </section>
 
                     <section className="mb-8">
-                        <h2 className="text-2xl font-bold text-white mb-4">6. Cookies</h2>
+                        <h2 className="text-2xl font-bold text-white mb-4">6. LinkedIn Wrapped</h2>
+                        <p>
+                            Unter <a href="/linkedin_app/" className="text-purple-400 hover:text-purple-300">datathinker.de/linkedin_app</a> können Sie einen LinkedIn-Jahresexport hochladen und daraus einen Bericht erzeugen.
+                        </p>
+                        <p className="mt-4">
+                            Die Dateien werden nur in Ihrem Browser gelesen. Sie werden nicht an einen Server gesendet, nicht gespeichert und nicht von mir eingesehen. Beim Aufruf der Seite gelten die Hinweise zum Hosting in Abschnitt 3.
+                        </p>
+                    </section>
+
+                    <section className="mb-8">
+                        <h2 className="text-2xl font-bold text-white mb-4">7. Cookies</h2>
                         <p>
                             Diese Website verwendet keine Cookies.
                         </p>
@@ -143,7 +153,7 @@ export default function PrivacyPage() {
                     </section>
 
                     <section className="mb-8">
-                        <h2 className="text-2xl font-bold text-white mb-4">7. Weitergabe von Daten</h2>
+                        <h2 className="text-2xl font-bold text-white mb-4">8. Weitergabe von Daten</h2>
                         <p>
                             Eine Weitergabe personenbezogener Daten erfolgt nur, soweit dies technisch erforderlich ist (Hosting, Formular- und E-Mail-Dienste) oder gesetzlich vorgeschrieben ist.
                         </p>
@@ -153,7 +163,7 @@ export default function PrivacyPage() {
                     </section>
 
                     <section className="mb-8">
-                        <h2 className="text-2xl font-bold text-white mb-4">8. Ihre Rechte</h2>
+                        <h2 className="text-2xl font-bold text-white mb-4">9. Ihre Rechte</h2>
                         <p>
                             Sie haben nach der DSGVO insbesondere folgende Rechte:
                         </p>
@@ -171,14 +181,14 @@ export default function PrivacyPage() {
                     </section>
 
                     <section className="mb-8">
-                        <h2 className="text-2xl font-bold text-white mb-4">9. Datenschutzbeauftragter</h2>
+                        <h2 className="text-2xl font-bold text-white mb-4">10. Datenschutzbeauftragter</h2>
                         <p>
                             Ein Datenschutzbeauftragter ist nicht bestellt, da hierfür keine gesetzliche Verpflichtung besteht.
                         </p>
                     </section>
 
                     <section className="mb-8">
-                        <h2 className="text-2xl font-bold text-white mb-4">10. Datensicherheit</h2>
+                        <h2 className="text-2xl font-bold text-white mb-4">11. Datensicherheit</h2>
                         <p>
                             Es werden geeignete technische und organisatorische Maßnahmen eingesetzt, um personenbezogene Daten vor unbefugtem Zugriff, Verlust oder Manipulation zu schützen.
                         </p>
@@ -188,9 +198,9 @@ export default function PrivacyPage() {
                     </section>
 
                     <section className="mb-8">
-                        <h2 className="text-2xl font-bold text-white mb-4">11. Stand der Datenschutzerklärung</h2>
+                        <h2 className="text-2xl font-bold text-white mb-4">12. Stand der Datenschutzerklärung</h2>
                         <p>
-                            Stand: Januar 2026
+                            Stand: Dezember 2026
                         </p>
                     </section>
                 </div>

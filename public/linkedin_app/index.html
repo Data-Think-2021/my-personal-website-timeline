@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LinkedIn Wrapped | DataThinker</title>
+  <link rel="canonical" href="https://datathinker.de/linkedin_app/">
+  <link rel="stylesheet" href="/linkedin_app/styles.css">
+</head>
+<body>
+  <nav class="site-nav no-print" aria-label="Website">
+    <a class="site-logo" href="/"><img src="/logo.png" alt="Xia He-Bleinagel"></a>
+    <button class="site-menu" type="button" aria-expanded="false" aria-controls="site-links" aria-label="Toggle menu">Menu</button>
+    <div class="site-links" id="site-links">
+      <a href="/">Home</a>
+      <a href="/speaking">Speaking</a>
+      <a href="/training">Training</a>
+      <a href="/mentoring">Mentoring</a>
+      <a href="/blog">Blog</a>
+      <a href="/linkedin_app/" aria-current="page">LinkedIn Wrapped</a>
+      <a href="/contact">Contact</a>
+    </div>
+  </nav>
+  <div class="wrap">
+    <div class="top">
+      <div class="label">LinkedIn Wrapped</div>
+      <div id="period" class="muted">Upload your export to start</div>
+    </div>
+
+    <div id="landing" class="no-print">
+      <section class="card intro">
+        <h2>A small Christmas gift: your own LinkedIn year in review, for free. 🎁</h2>
+        <details class="fold">
+          <summary>About this tool</summary>
+          <div class="fold-body">
+            <p>I wanted to know what my year on LinkedIn really looked like. So I downloaded my data and built a small tool to analyse it.</p>
+            <p>I still have some AI tokens left, so I'm sharing it with you. It's online for one week only.</p>
+            <p>Your data belongs to you. The tool analyses it temporarily and doesn't save it. I don't keep a copy.</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="card howto-card">
+        <h2>How it works</h2>
+        <p class="muted">Use a computer for these steps. LinkedIn does not offer these downloads in the phone app.</p>
+        <div class="howto">
+          <ol class="steps">
+            <li>
+              <strong>Request your data today</strong>
+              <p>Click Me → Settings &amp; Privacy → Data privacy → Download your data. Choose “Download larger data archive”, then Request archive.</p>
+              <p>LinkedIn can take up to 48 hours. They may email you a partial archive first. Wait for the complete archive, because your posts are usually in that one. The download link expires after 72 hours.</p>
+            </li>
+            <li>
+              <strong>While you wait, export your analytics</strong>
+              <p>Click Me → View Profile → Analytics → Show all analytics → Post impressions.</p>
+              <p>Set the date range from 1 January 2026 to today, then click Export. You get an Excel file with your daily impressions.</p>
+            </li>
+            <li>
+              <strong>Upload your files to the tool</strong>
+              <p>Unzip the complete archive and upload these four files:</p>
+              <ul class="file-list">
+                <li><code>Shares.csv</code></li>
+                <li><code>Connections.csv</code></li>
+                <li><code>Comments.csv</code></li>
+                <li><code>Rich_Media.csv</code></li>
+              </ul>
+              <p>Then add the Excel file from step 2.</p>
+            </li>
+            <li>
+              <strong>Download your recap as an image</strong>
+            </li>
+            <li>
+              <strong>Share it on LinkedIn and tag me</strong>
+              <p>I'm curious to see your year!</p>
+            </li>
+          </ol>
+          <figure class="example">
+            <img src="/Xia-linkedin-wrapped-2026.png" alt="Example LinkedIn Wrapped recap image">
+            <figcaption>Example recap</figcaption>
+          </figure>
+        </div>
+        <p class="donation">The tool is free. If you want to give something back, I would really appreciate a donation to an animal shelter I care about: <a href="https://gofund.me/1d9031e2a" target="_blank" rel="noreferrer">GoFundMe for Xiaoding's dog shelter in Danyang</a>.</p>
+      </section>
+
+      <section class="card" id="upload-card">
+        <h2>Build your yearly recap</h2>
+        <p class="muted" style="margin-top:8px">Upload <code>Shares.csv</code>, <code>Connections.csv</code>, <code>Comments.csv</code>, <code>Rich_Media.csv</code> and the analytics Excel file. You can add them together or in more than one step. Files stay in this browser and are not stored.</p>
+        <div class="drop" id="drop">
+          <p id="drop-title">Drop files here, or choose them.</p>
+          <ul class="chosen-files hidden" id="chosen-files"></ul>
+          <p class="upload-status hidden" id="upload-status" role="status" aria-live="polite"></p>
+          <label class="file-label">Choose files<input id="file-input" type="file" multiple accept=".zip,.csv,.xlsx"></label>
+        </div>
+        <div class="actions">
+          <label class="muted" for="name-input">Name on the report</label>
+          <input id="name-input" type="text" placeholder="Optional">
+        </div>
+        <p class="muted" style="margin-top:12px;font-size:13px"><a href="/">datathinker.de</a> · <a href="/privacy">Privacy</a> · <a href="/imprint">Imprint</a></p>
+        <div class="error hidden" id="error"></div>
+      </section>
+    </div>
+
+    <div id="report" class="hidden">
+      <div class="toolbar no-print">
+        <label class="muted" for="year-select">Year</label>
+        <select id="year-select"></select>
+        <button type="button" id="image-button">Download image</button>
+        <button type="button" class="secondary" id="add-files-button">Add files</button>
+        <button type="button" class="secondary" id="reset-button">Upload other files</button>
+        <span class="muted">Share it on LinkedIn and tag me.</span>
+      </div>
+      <p class="muted no-print" id="load-summary"></p>
+      <div class="error hidden no-print" id="report-error"></div>
+      <p class="donation no-print">The tool is free. If you want to give something back, I would really appreciate a donation to an animal shelter I care about: <a href="https://gofund.me/1d9031e2a" target="_blank" rel="noreferrer">GoFundMe for Xiaoding's dog shelter in Danyang</a>.</p>
+
+      <div class="hero">
+        <div class="card profile">
+          <div>
+            <div class="avatar" id="avatar">LI</div>
+            <h1 id="name"></h1>
+            <div class="muted">Yearly LinkedIn recap</div>
+          </div>
+          <div>
+            <div class="muted">Followers</div>
+            <div class="stat" id="followers"></div>
+            <div class="muted" id="follower-gain"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="head">
+            <h2>Over the year</h2>
+            <div class="muted" id="year-chart-label">Impressions</div>
+          </div>
+          <svg class="chart" id="year-impressions" role="img" aria-label="Monthly impressions"></svg>
+        </div>
+      </div>
+
+      <div class="kpis">
+        <div class="card">
+          <h3>Total posts</h3>
+          <div class="stat" id="total-posts"></div>
+          <div class="muted" id="posts-compare"></div>
+        </div>
+        <div class="card">
+          <h3>Impressions</h3>
+          <div class="stat" id="impressions"></div>
+          <div class="muted" id="imp-per-post"></div>
+        </div>
+        <div class="card">
+          <h3>Engagement</h3>
+          <div class="stat" id="engagements"></div>
+          <div class="muted" id="eng-per-post"></div>
+        </div>
+      </div>
+
+      <div class="split">
+        <div class="card">
+          <div class="head">
+            <h2>Days of the week</h2>
+            <div class="muted" id="week-label">Posting days</div>
+          </div>
+          <div class="week" id="week"></div>
+          <div class="muted" id="week-note" style="margin-top:10px;font-size:12px"></div>
+        </div>
+        <div class="card">
+          <div class="head">
+            <h2>Post types</h2>
+            <div class="muted" id="post-count"></div>
+          </div>
+          <div class="pie-wrap" id="formats-wrap">
+            <svg class="pie" id="formats-pie" role="img" aria-label="Post types"></svg>
+            <div class="formats" id="formats"></div>
+          </div>
+          <div class="muted" id="formats-note" style="margin-top:12px;font-size:12px"></div>
+        </div>
+      </div>
+
+      <div class="themes-posts">
+        <div class="card">
+          <div class="head">
+            <h2>Main themes</h2>
+            <div class="muted">Extracted from your posts</div>
+          </div>
+          <div class="treemap" id="themes"></div>
+          <div class="muted" id="themes-note" style="margin-top:8px;font-size:12px"></div>
+        </div>
+        <div class="card" id="top-card">
+          <div class="head">
+            <h2>Top 3 posts</h2>
+            <div class="muted">By impressions</div>
+          </div>
+          <div class="posts" id="top-posts"></div>
+        </div>
+      </div>
+
+      <div class="head" style="margin:14px 0 0">
+        <h2>Yearly development</h2>
+        <div class="muted">Posts and connections</div>
+      </div>
+      <div class="years">
+        <div class="card">
+          <h3>Posts by year</h3>
+          <svg class="chart-sm" id="posts-year" role="img" aria-label="Posts published by year"></svg>
+        </div>
+        <div class="card">
+          <h3>New connections by year</h3>
+          <svg class="chart-sm" id="connections-year" role="img" aria-label="New connections by year"></svg>
+        </div>
+        <div class="card">
+          <h3 id="posts-month-title">Posts by month</h3>
+          <svg class="chart-sm" id="posts-month" role="img" aria-label="Monthly posts"></svg>
+          <div class="muted" style="font-size:12px">Muted: previous year · Blue: selected year</div>
+        </div>
+      </div>
+
+      <div class="card story">
+        <h2>The year</h2>
+        <div id="story" style="margin-top:8px"></div>
+      </div>
+
+      <footer>
+        <details class="notes">
+          <summary>Notes</summary>
+          <div class="notes-body" id="methods"></div>
+        </details>
+        <p class="muted no-print" style="margin-top:12px"><a href="/">datathinker.de</a> · <a href="/privacy">Privacy</a> · <a href="/imprint">Imprint</a></p>
+      </footer>
+    </div>
+  </div>
+  <script src="/linkedin_app/html-to-image.js"></script>
+  <script type="module" src="/linkedin_app/app.js"></script>
+  <script>
+    const menuButton = document.querySelector(".site-menu");
+    const siteLinks = document.getElementById("site-links");
+    menuButton.addEventListener("click", () => {
+      const open = siteLinks.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(open));
+    });
+  </script>
+</body>
+</html>

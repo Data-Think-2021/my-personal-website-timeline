@@ -5,6 +5,7 @@ const de = {
     "training": "Training",
     "mentoring": "Mentoring",
     "blog": "Blog",
+    "linkedinWrapped": "LinkedIn Wrapped",
     "contact": "Kontakt",
     "aiSprint": "KI Kickstart Sprint",
     "bookCall": "Termin buchen"

@@ -17,10 +17,13 @@ const Navigation = () => {
     { href: `${prefix}/training`, label: t('nav.training') },
     { href: `${prefix}/mentoring`, label: t('nav.mentoring') },
     { href: `${prefix}/blog`, label: t('nav.blog') },
+    { href: '/linkedin_app/', label: t('nav.linkedinWrapped') },
     { href: `${prefix}/contact`, label: t('nav.contact') },
   ];
 
   const pathname = usePathname();
+  const isActive = (href: string) =>
+    pathname === href || (href === '/linkedin_app/' && pathname.startsWith('/linkedin_app'));
 
   return (
     <nav className="fixed top-0 w-full bg-gray-900/80 backdrop-blur-sm z-50">
@@ -45,7 +48,7 @@ const Navigation = () => {
                   key={link.href}
                   href={link.href}
                   className={`px-3 py-2 rounded-md text-sm font-medium transition-colors
-                    ${pathname === link.href
+                    ${isActive(link.href)
                       ? 'bg-gradient-to-r from-purple-400 to-pink-600 text-transparent bg-clip-text font-bold'
                       : 'text-gray-300 hover:text-white'}
                   `}
@@ -94,7 +97,7 @@ const Navigation = () => {
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
                 className={`block px-3 py-2 rounded-md text-base font-medium transition-colors
-                  ${pathname === link.href
+                  ${isActive(link.href)
                     ? 'bg-gradient-to-r from-purple-400 to-pink-600 text-transparent bg-clip-text font-bold'
                     : 'text-gray-300 hover:text-white'}
                 `}

@@ -5,6 +5,7 @@ const en = {
     "training": "Training",
     "mentoring": "Mentoring",
     "blog": "Blog",
+    "linkedinWrapped": "LinkedIn Wrapped",
     "contact": "Contact",
     "aiSprint": "AI Kickstart Sprint",
     "bookCall": "Book a Call"
