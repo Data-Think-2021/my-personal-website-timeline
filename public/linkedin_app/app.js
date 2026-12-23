@@ -10,10 +10,20 @@ const collected = new Map();
 let loading = false;
 
 function showError(message) {
-  for (const id of ["error", "report-error"]) {
+  for (const id of ["error", "name-error", "report-error"]) {
     $(id).textContent = message;
     $(id).classList.toggle("hidden", !message);
   }
+}
+
+function reportName() {
+  const onReport = !$("report").classList.contains("hidden");
+  return ((onReport ? $("report-name-input") : $("name-input")).value || "").trim();
+}
+
+function setReportName(name) {
+  $("name-input").value = name;
+  $("report-name-input").value = name;
 }
 
 function escapeHtml(value) {
@@ -63,9 +73,40 @@ function nextFrame() {
   return new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
 }
 
+function showNameStep() {
+  $("landing").classList.add("hidden");
+  $("report").classList.add("hidden");
+  $("name-step").classList.remove("hidden");
+  $("name-step-summary").textContent = loadSummary();
+  $("period").textContent = "Enter your name to see the recap";
+  window.scrollTo(0, 0);
+  $("name-input").focus();
+}
+
+function showReport() {
+  const name = $("name-input").value.trim();
+  if (!name) {
+    showError("Enter the name that should appear on the report.");
+    $("name-error").scrollIntoView({ block: "center" });
+    $("name-input").focus();
+    return false;
+  }
+  showError("");
+  setReportName(name);
+  $("landing").classList.add("hidden");
+  $("name-step").classList.add("hidden");
+  $("report").classList.remove("hidden");
+  $("load-summary").textContent = loadSummary();
+  render($("year-select").value || model.years.at(-1));
+  window.scrollTo(0, 0);
+  requestAnimationFrame(renderCharts);
+  return true;
+}
+
 async function handleFiles(fileList) {
   if (loading || !fileList?.length) return;
   const onReport = !$("report").classList.contains("hidden");
+  const onNameStep = !$("name-step").classList.contains("hidden");
   const previousYear = $("year-select").value;
   showError("");
   for (const file of fileList) collected.set(file.name, file);
@@ -73,8 +114,10 @@ async function handleFiles(fileList) {
   const reading = `Reading ${collected.size} file${collected.size === 1 ? "" : "s"}…`;
   setUploadStatus(reading);
   if (onReport) $("load-summary").textContent = reading;
+  if (onNameStep) $("name-step-summary").textContent = reading;
   $("drop").classList.add("busy");
   $("add-files-button").disabled = true;
+  $("name-add-files-button").disabled = true;
   loading = true;
   try {
     await nextFrame();
@@ -84,29 +127,35 @@ async function handleFiles(fileList) {
     const year = model.years.includes(Number(previousYear)) ? Number(previousYear) : model.years[model.years.length - 1];
     $("year-select").innerHTML = model.years.map((item) => `<option value="${item}">${item}</option>`).join("");
     $("year-select").value = String(year);
-    if (!$("name-input").value && model.profileName) $("name-input").value = model.profileName;
-    $("landing").classList.add("hidden");
-    $("report").classList.remove("hidden");
-    $("load-summary").textContent = loadSummary();
-    setUploadStatus("Recap ready.");
-    render(year);
-    window.scrollTo(0, 0);
-    requestAnimationFrame(renderCharts);
+    if (!$("name-input").value && model.profileName) setReportName(model.profileName);
+    setUploadStatus("Files ready.");
+    if (onReport && reportName()) {
+      $("load-summary").textContent = loadSummary();
+      render(year);
+      window.scrollTo(0, 0);
+      requestAnimationFrame(renderCharts);
+    } else {
+      showNameStep();
+    }
   } catch (error) {
     setUploadStatus("");
     if (onReport && model) $("load-summary").textContent = loadSummary();
+    if (onNameStep && model) $("name-step-summary").textContent = loadSummary();
     showError(error.message || "The files could not be read.");
-    $(onReport ? "report-error" : "error").scrollIntoView({ block: "center" });
+    $(onReport ? "report-error" : onNameStep ? "name-error" : "error").scrollIntoView({ block: "center" });
   } finally {
     loading = false;
     $("drop").classList.remove("busy");
     $("add-files-button").disabled = false;
+    $("name-add-files-button").disabled = false;
     $("file-input").value = "";
   }
 }
 
 function render(year) {
-  report = buildReport(model, Number(year), $("name-input").value.trim());
+  const name = reportName();
+  if (!name) return;
+  report = buildReport(model, Number(year), name);
   const data = report;
   $("period").textContent = data.period;
   $("name").textContent = data.name;
@@ -358,6 +407,7 @@ $("drop").addEventListener("drop", (event) => {
   handleFiles(event.dataTransfer.files);
 });
 $("add-files-button").addEventListener("click", () => $("file-input").click());
+$("name-add-files-button").addEventListener("click", () => $("file-input").click());
 document.addEventListener("dragover", (event) => event.preventDefault());
 document.addEventListener("drop", (event) => {
   event.preventDefault();
@@ -365,7 +415,19 @@ document.addEventListener("drop", (event) => {
   handleFiles(event.dataTransfer.files);
 });
 $("year-select").addEventListener("change", (event) => render(event.target.value));
-$("name-input").addEventListener("change", () => {
+$("name-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (model) showReport();
+});
+$("report-name-input").addEventListener("change", () => {
+  const name = $("report-name-input").value.trim();
+  if (!name) {
+    $("report-name-input").value = report?.name || "";
+    showError("Enter the name that should appear on the report.");
+    return;
+  }
+  showError("");
+  setReportName(name);
   if (model) render($("year-select").value || model.years.at(-1));
 });
 function recapFileName() {
@@ -420,18 +482,23 @@ async function downloadImage() {
 }
 
 $("image-button").addEventListener("click", downloadImage);
-$("reset-button").addEventListener("click", () => {
+function resetUpload() {
   model = null;
   report = null;
   collected.clear();
   showChosenFiles();
   setUploadStatus("");
   showError("");
+  setReportName("");
   $("load-summary").textContent = "";
+  $("name-step-summary").textContent = "";
   $("report").classList.add("hidden");
+  $("name-step").classList.add("hidden");
   $("landing").classList.remove("hidden");
   $("file-input").value = "";
   $("period").textContent = "Upload your export to start";
   $("upload-card").scrollIntoView({ block: "start" });
-});
+}
+$("reset-button").addEventListener("click", resetUpload);
+$("name-reset-button").addEventListener("click", resetUpload);
 window.addEventListener("resize", renderCharts);
