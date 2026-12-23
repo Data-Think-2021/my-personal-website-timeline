@@ -388,10 +388,21 @@ async function downloadImage() {
   try {
     renderCharts();
     await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    const width = Math.ceil(Math.max(wrap.scrollWidth, wrap.offsetWidth, wrap.getBoundingClientRect().width));
+    const height = Math.ceil(Math.max(wrap.scrollHeight, wrap.offsetHeight, wrap.getBoundingClientRect().height));
     const dataUrl = await window.htmlToImage.toPng(wrap, {
       backgroundColor: "#070b16",
       pixelRatio: 2,
       cacheBust: true,
+      width,
+      height,
+      style: {
+        width: `${width}px`,
+        height: `${height}px`,
+        maxWidth: "none",
+        margin: "0",
+        transform: "none",
+      },
     });
     const link = document.createElement("a");
     link.download = recapFileName();

@@ -67,6 +67,10 @@
               <p>Then add the Excel file from step 2.</p>
             </li>
             <li>
+              <strong>Enter the name for your recap</strong>
+              <p>After the files are read, type the name that should appear on the report. This name is required.</p>
+            </li>
+            <li>
               <strong>Download your recap as an image</strong>
             </li>
             <li>
@@ -91,12 +95,23 @@
           <p class="upload-status hidden" id="upload-status" role="status" aria-live="polite"></p>
           <label class="file-label">Choose files<input id="file-input" type="file" multiple accept=".zip,.csv,.xlsx"></label>
         </div>
-        <div class="actions">
-          <label class="muted" for="name-input">Name on the report</label>
-          <input id="name-input" type="text" placeholder="Optional">
-        </div>
         <p class="muted" style="margin-top:12px;font-size:13px"><a href="/">datathinker.de</a> · <a href="/privacy">Privacy</a> · <a href="/imprint">Imprint</a></p>
         <div class="error hidden" id="error"></div>
+      </section>
+    </div>
+
+    <div id="name-step" class="hidden no-print">
+      <section class="card">
+        <h2>Name on the report</h2>
+        <p class="muted" id="name-step-summary"></p>
+        <form class="actions" id="name-form">
+          <label class="muted" for="name-input">Your name</label>
+          <input id="name-input" type="text" required maxlength="80" placeholder="Required" autocomplete="name" aria-required="true">
+          <button type="submit" id="show-report-button">Show recap</button>
+          <button type="button" class="secondary" id="name-add-files-button">Add files</button>
+          <button type="button" class="secondary" id="name-reset-button">Upload other files</button>
+        </form>
+        <div class="error hidden" id="name-error"></div>
       </section>
     </div>
 
@@ -104,6 +119,8 @@
       <div class="toolbar no-print">
         <label class="muted" for="year-select">Year</label>
         <select id="year-select"></select>
+        <label class="muted" for="report-name-input">Name</label>
+        <input id="report-name-input" type="text" required maxlength="80" autocomplete="name" aria-required="true">
         <button type="button" id="image-button">Download image</button>
         <button type="button" class="secondary" id="add-files-button">Add files</button>
         <button type="button" class="secondary" id="reset-button">Upload other files</button>
