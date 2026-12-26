@@ -27,6 +27,14 @@ export default function ContactContent({ locale }: { locale: Locale }) {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6">
+                  <input
+                    type="text"
+                    name="_gotcha"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    className="hidden"
+                  />
                   <div>
                     <label htmlFor="name" className="block text-sm font-medium mb-2">
                       {t('contact.name')}
