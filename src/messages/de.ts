@@ -296,7 +296,7 @@ const de = {
   "aiSprint": {
     "headline": "KI KICKSTART SPRINT: Von KI-neugierig zu KI-produktiv",
     "subheadline": "ein 6-wöchiges Programm, um echte KI-Gewohnheiten für Beruf und Alltag aufzubauen",
-    "cta": "Zur Kohorte anmelden + KI-Updates",
+    "cta": "Zur nächsten Kohorte anfragen",
     "missionTitle": "Die Mission",
     "mission": "Du willst nicht noch ein Jahr warten, um „mit KI zu starten“. Du willst KI jetzt nutzen – schneller arbeiten, klarer denken, echte Dinge bauen statt nur zu konsumieren. In diesem 6-Wochen-Sprint integrierst du KI in deinen Arbeitsalltag, verstehst, wie sie wirklich funktioniert, und nutzt die stärksten Tools mit Selbstvertrauen. Du prototypest Ideen schnell und baust deine eigene Website mit kostenlosen Tools – ohne Programmierkenntnisse. Fokus: Umsetzung statt Perfektion, Fortschritt statt Überforderung – du gehst nicht nur inspiriert, sondern handlungsfähig raus.",
     "roadmapTitle": "Der 6-Wochen-Plan",
@@ -387,23 +387,7 @@ const de = {
     "standardPrice": "Regulärer Preis:",
     "scholarship": "Teilstipendien: Ich vergebe eine begrenzte Anzahl an Teilstipendien für motivierte Teilnehmer:innen mit aktuell begrenzten Mitteln.",
     "scholarshipLink": "Hier um ein Stipendium bewerben",
-    "cohortFullNote": "Melde dich für die nächste Kohorte an und erhalte wöchentliche KI-Tipps sowie frühzeitigen Zugang.",
-    "emailSignupTitle": "Zur Kohorte anmelden + Newsletter",
-    "emailSignupDescription": "Sichere dir Priorität für die nächste Kohorte und erhalte praxisnahe KI-Tipps, die du sofort nutzen kannst.",
-    "emailSignupButton": "Zur Kohorte anmelden",
-    "emailSignupSuccessTitle": "Du bist für die Kohorte angemeldet!",
-    "emailSignupSuccessDescription": "Schau in dein Postfach für die nächsten Schritte. Ich melde mich bald bei dir."
-  },
-  "emailSignup": {
-    "emailLabel": "E-Mail-Adresse",
-    "firstNameLabel": "Vorname",
-    "lastNameLabel": "Nachname",
-    "firstNamePlaceholder": "Max",
-    "lastNamePlaceholder": "Mustermann",
-    "emailPlaceholder": "deine.email@beispiel.de",
-    "thankYou": "Danke für deine Anmeldung!",
-    "thankYouSub": "Schau in dein Postfach für die nächsten Schritte. Melde mich bald bei dir!",
-    "joining": "Wird angemeldet..."
+    "cohortFullNote": "Fragen zur nächsten Kohorte? Schreib mir."
   },
   "blog": {
     "title": "Mein Blog",

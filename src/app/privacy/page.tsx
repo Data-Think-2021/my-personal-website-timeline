@@ -105,27 +105,7 @@ export default function PrivacyPage() {
                     </section>
 
                     <section className="mb-8">
-                        <h2 className="text-2xl font-bold text-white mb-4">5. Waitlist & E-Mail-Kommunikation (Resend)</h2>
-                        <p>
-                            Wenn Sie sich über diese Website für eine Warteliste (Waitlist) anmelden, wird Ihre E-Mail-Adresse verarbeitet, um Sie über den jeweiligen Stand oder zukünftige Informationen zu informieren.
-                        </p>
-                        <p className="mt-4">
-                            Der Versand der E-Mails erfolgt über den Dienst Resend. Resend wird ausschließlich serverseitig eingesetzt und setzt keine Cookies auf Ihrem Endgerät.
-                        </p>
-                        <p className="mt-4">
-                            Die E-Mail-Adresse wird nur für den angegebenen Zweck verwendet und nicht an unbeteiligte Dritte weitergegeben.
-                        </p>
-                        <p className="mt-4">
-                            <strong>Rechtsgrundlage:</strong><br />
-                            Art. 6 Abs. 1 lit. a DSGVO (Einwilligung)
-                        </p>
-                        <p className="mt-4">
-                            Sie können Ihre Einwilligung jederzeit widerrufen, indem Sie mir eine entsprechende Nachricht senden oder den in der E-Mail enthaltenen Abmelde-Link nutzen.
-                        </p>
-                    </section>
-
-                    <section className="mb-8">
-                        <h2 className="text-2xl font-bold text-white mb-4">6. LinkedIn Wrapped</h2>
+                        <h2 className="text-2xl font-bold text-white mb-4">5. LinkedIn Wrapped</h2>
                         <p>
                             Unter <a href="/linkedin_app/" className="text-purple-400 hover:text-purple-300">datathinker.de/linkedin_app</a> können Sie einen LinkedIn-Jahresexport hochladen und daraus einen Bericht erzeugen.
                         </p>
@@ -135,7 +115,7 @@ export default function PrivacyPage() {
                     </section>
 
                     <section className="mb-8">
-                        <h2 className="text-2xl font-bold text-white mb-4">7. Cookies</h2>
+                        <h2 className="text-2xl font-bold text-white mb-4">6. Cookies</h2>
                         <p>
                             Diese Website verwendet keine Cookies.
                         </p>
@@ -153,9 +133,9 @@ export default function PrivacyPage() {
                     </section>
 
                     <section className="mb-8">
-                        <h2 className="text-2xl font-bold text-white mb-4">8. Weitergabe von Daten</h2>
+                        <h2 className="text-2xl font-bold text-white mb-4">7. Weitergabe von Daten</h2>
                         <p>
-                            Eine Weitergabe personenbezogener Daten erfolgt nur, soweit dies technisch erforderlich ist (Hosting, Formular- und E-Mail-Dienste) oder gesetzlich vorgeschrieben ist.
+                            Eine Weitergabe personenbezogener Daten erfolgt nur, soweit dies technisch erforderlich ist (Hosting und Formulardienste) oder gesetzlich vorgeschrieben ist.
                         </p>
                         <p className="mt-4">
                             Eine darüber hinausgehende Weitergabe findet nicht statt.
@@ -163,7 +143,7 @@ export default function PrivacyPage() {
                     </section>
 
                     <section className="mb-8">
-                        <h2 className="text-2xl font-bold text-white mb-4">9. Ihre Rechte</h2>
+                        <h2 className="text-2xl font-bold text-white mb-4">8. Ihre Rechte</h2>
                         <p>
                             Sie haben nach der DSGVO insbesondere folgende Rechte:
                         </p>
@@ -181,14 +161,14 @@ export default function PrivacyPage() {
                     </section>
 
                     <section className="mb-8">
-                        <h2 className="text-2xl font-bold text-white mb-4">10. Datenschutzbeauftragter</h2>
+                        <h2 className="text-2xl font-bold text-white mb-4">9. Datenschutzbeauftragter</h2>
                         <p>
                             Ein Datenschutzbeauftragter ist nicht bestellt, da hierfür keine gesetzliche Verpflichtung besteht.
                         </p>
                     </section>
 
                     <section className="mb-8">
-                        <h2 className="text-2xl font-bold text-white mb-4">11. Datensicherheit</h2>
+                        <h2 className="text-2xl font-bold text-white mb-4">10. Datensicherheit</h2>
                         <p>
                             Es werden geeignete technische und organisatorische Maßnahmen eingesetzt, um personenbezogene Daten vor unbefugtem Zugriff, Verlust oder Manipulation zu schützen.
                         </p>
@@ -198,7 +178,7 @@ export default function PrivacyPage() {
                     </section>
 
                     <section className="mb-8">
-                        <h2 className="text-2xl font-bold text-white mb-4">12. Stand der Datenschutzerklärung</h2>
+                        <h2 className="text-2xl font-bold text-white mb-4">11. Stand der Datenschutzerklärung</h2>
                         <p>
                             Stand: Dezember 2026
                         </p>

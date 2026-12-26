@@ -296,7 +296,7 @@ const en = {
   "aiSprint": {
     "headline": "AI KICKSTART SPRINT: From AI-curious to AI-productive",
     "subheadline": "a 6-week guided program to build real AI habits for work and life",
-    "cta": "Join the cohort + get AI updates",
+    "cta": "Ask about the next cohort",
     "missionTitle": "The Mission",
     "mission": "You don't want to wait another year to \"start with AI.\" You want to use AI now — to work faster, think clearer, and build real things instead of just consuming content. In this 6-week sprint, you integrate AI into your daily workflow, understand how it actually works, and use the most powerful tools with confidence. You will prototype ideas quickly and build your own personal website using free tools, without programming knowledge. We focus on execution over perfection, progress over overwhelm — so you leave not inspired, but able to apply AI immediately.",
     "roadmapTitle": "The 6-Week Roadmap",
@@ -387,23 +387,7 @@ const en = {
     "standardPrice": "Standard Price:",
     "scholarship": "Partial Scholarship: I reserve a small number of partial scholarships for people who are motivated but currently financially constrained.",
     "scholarshipLink": "Apply for scholarship here",
-    "cohortFullNote": "Join the next cohort and get weekly AI tips plus early access.",
-    "emailSignupTitle": "Join the cohort + newsletter",
-    "emailSignupDescription": "Get priority access for the next cohort and receive practical AI tips you can use right away.",
-    "emailSignupButton": "Join the cohort",
-    "emailSignupSuccessTitle": "You're signed up for the cohort!",
-    "emailSignupSuccessDescription": "Check your email for next steps. We'll be in touch soon."
-  },
-  "emailSignup": {
-    "emailLabel": "Email Address",
-    "firstNameLabel": "First Name",
-    "lastNameLabel": "Last Name",
-    "firstNamePlaceholder": "Jane",
-    "lastNamePlaceholder": "Doe",
-    "emailPlaceholder": "your.email@example.com",
-    "thankYou": "Thank you for joining!",
-    "thankYouSub": "Check your email for next steps. We'll be in touch soon!",
-    "joining": "Joining..."
+    "cohortFullNote": "Questions about the next cohort? Get in touch."
   },
   "blog": {
     "title": "My Blog",

@@ -1,8 +1,8 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import { CalendarIcon, ClockIcon, VideoCameraIcon, UserGroupIcon, ChatBubbleLeftRightIcon } from '@heroicons/react/24/outline';
 import Navigation from '@/components/Navigation';
-import EmailSignup from '@/components/EmailSignup';
-import { getMessage, getTranslation, type Locale } from '@/lib/i18n';
+import { getLocalePrefix, getMessage, getTranslation, type Locale } from '@/lib/i18n';
 import TestimonialCarousel from '@/components/TestimonialCarousel';
 
 interface Phase {
@@ -14,6 +14,7 @@ interface Phase {
 
 export default function AISprintContent({ locale }: { locale: Locale }) {
   const t = (key: string) => getTranslation(locale, key);
+  const prefix = getLocalePrefix(locale);
   const phases = (getMessage(locale, 'aiSprint.phases') as Phase[]) ?? [];
 
   return (
@@ -33,12 +34,12 @@ export default function AISprintContent({ locale }: { locale: Locale }) {
                 <p className="text-gray-400 mb-6">
                   {t('aiSprint.cohortFullNote')}
                 </p>
-                <a
-                  href="#join-sprint"
+                <Link
+                  href={`${prefix}/contact`}
                   className="inline-block bg-purple-600 hover:bg-purple-700 text-white font-semibold px-8 py-3 rounded-lg transition-colors"
                 >
                   {t('aiSprint.cta')}
-                </a>
+                </Link>
               </div>
               <div className="flex justify-center md:justify-end">
                 <div className="relative w-80 h-96">
@@ -198,22 +199,22 @@ export default function AISprintContent({ locale }: { locale: Locale }) {
             <div className="bg-gray-800 rounded-lg p-8 mb-12">
               <h2 className="text-3xl font-bold text-white mb-6">{t('aiSprint.investmentTitle')}</h2>
               <div className="space-y-4">
-                <a
-                  href="#join-sprint"
+                <Link
+                  href={`${prefix}/contact`}
                   className="flex items-center justify-between p-4 bg-gradient-to-r from-green-600 to-emerald-600 rounded-lg hover:from-green-700 hover:to-emerald-700 transition-all cursor-pointer group border border-green-400/30"
                 >
                   <div>
                     <span className="text-white text-lg font-semibold">{t('aiSprint.earlyBirdPrice')}</span>
                   </div>
                   <span className="text-white text-3xl font-bold group-hover:scale-110 transition-transform">319€</span>
-                </a>
-                <a
-                  href="#join-sprint"
+                </Link>
+                <Link
+                  href={`${prefix}/contact`}
                   className="flex items-center justify-between p-4 bg-gray-700 rounded-lg hover:bg-gray-600 transition-all cursor-pointer group"
                 >
                   <span className="text-gray-300 text-lg font-semibold">{t('aiSprint.standardPrice')}</span>
                   <span className="text-gray-300 text-3xl font-bold group-hover:scale-110 transition-transform">399€</span>
-                </a>
+                </Link>
                 <p className="text-gray-400 text-sm mt-2">
                   {t('aiSprint.scholarship')}{' '}
                   <a
@@ -226,16 +227,6 @@ export default function AISprintContent({ locale }: { locale: Locale }) {
                   </a>
                 </p>
               </div>
-            </div>
-
-            <div id="join-sprint" className="scroll-mt-32">
-              <EmailSignup
-                title={t('aiSprint.emailSignupTitle')}
-                description={t('aiSprint.emailSignupDescription')}
-                buttonText={t('aiSprint.emailSignupButton')}
-                successTitle={t('aiSprint.emailSignupSuccessTitle')}
-                successDescription={t('aiSprint.emailSignupSuccessDescription')}
-              />
             </div>
           </div>
         </section>
