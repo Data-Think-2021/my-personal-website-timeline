@@ -43,11 +43,6 @@ const Footer = () => {
                 </Link>
               </li>
               <li>
-                <Link href="/linkedin_app/" className="text-gray-400 hover:text-white transition-colors text-sm">
-                  {t('nav.linkedinWrapped')}
-                </Link>
-              </li>
-              <li>
                 <Link href={`${prefix}/contact`} className="text-gray-400 hover:text-white transition-colors text-sm">
                   {t('nav.contact')}
                 </Link>

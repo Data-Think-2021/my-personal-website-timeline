@@ -17,13 +17,11 @@ const Navigation = () => {
     { href: `${prefix}/training`, label: t('nav.training') },
     { href: `${prefix}/mentoring`, label: t('nav.mentoring') },
     { href: `${prefix}/blog`, label: t('nav.blog') },
-    { href: '/linkedin_app/', label: t('nav.linkedinWrapped') },
     { href: `${prefix}/contact`, label: t('nav.contact') },
   ];
 
   const pathname = usePathname();
-  const isActive = (href: string) =>
-    pathname === href || (href === '/linkedin_app/' && pathname.startsWith('/linkedin_app'));
+  const isActive = (href: string) => pathname === href;
 
   return (
     <nav className="fixed top-0 w-full bg-gray-900/80 backdrop-blur-sm z-50">
